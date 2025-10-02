@@ -1,0 +1,227 @@
+/* style.css */
+
+/* ===============================
+   General Dashboard Styles
+   =============================== */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+  color: #0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.dashboard {
+  width: 90%;
+  max-width: 1200px;
+  border: 2px solid #0f0;
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 40px #0f0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+  text-shadow: 0 0 6px #0f0, 0 0 12px #0f0;
+}
+
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mode-toggle input[type="checkbox"] {
+  width: 50px;
+  height: 25px;
+  appearance: none;
+  background: #111;
+  border: 2px solid #0f0;
+  border-radius: 25px;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s;
+}
+.mode-toggle input[type="checkbox"]::after {
+  content: '';
+  width: 21px;
+  height: 21px;
+  background: #0f0;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(2px,2px);
+  transition: all 0.3s;
+}
+.mode-toggle input:checked::after {
+  transform: translate(27px,2px);
+  background: #f00;
+}
+.mode-toggle label {
+  color: #0f0;
+  text-shadow: 0 0 6px #0f0;
+}
+
+main {
+  display: flex;
+  gap: 20px;
+}
+
+/* ===============================
+   Radar Section with Blips
+   =============================== */
+.radar {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border: 2px solid #0f0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(0,255,0,0.1), transparent 70%);
+}
+
+.radar .sweep {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(rgba(0,255,0,0.3) 0deg, transparent 45deg);
+  border-radius: 50%;
+  animation: rotate 2s linear infinite;
+}
+
+.radar .center-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #0f0;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Radar blips */
+.radar .blip {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #0f0;
+  border-radius: 50%;
+  animation: blink 1.5s infinite alternate;
+}
+.radar .blip1 { top: 30%; left: 70%; animation-delay: 0s; }
+.radar .blip2 { top: 60%; left: 50%; animation-delay: 0.3s; }
+.radar .blip3 { top: 40%; left: 25%; animation-delay: 0.6s; }
+.radar .blip4 { top: 75%; left: 80%; animation-delay: 0.9s; }
+.radar .blip5 { top: 20%; left: 40%; animation-delay: 1.2s; }
+
+@keyframes rotate {
+  from {transform: rotate(0deg);}
+  to {transform: rotate(360deg);}
+}
+@keyframes blink {
+  0% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0.2; transform: scale(0.8); }
+}
+
+/* ===============================
+   Panels Section
+   =============================== */
+.panels {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.panel {
+  padding: 15px;
+  border: 2px solid #0f0;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #0f0;
+  background: rgba(0,0,0,0.5);
+}
+.panel h2 {
+  margin: 0 0 10px 0;
+  text-shadow: 0 0 6px #0f0;
+}
+
+.bar-container {
+  display: flex;
+  gap: 5px;
+}
+.bar {
+  flex: 1;
+  height: 20px;
+  background: rgba(0,255,0,0.2);
+  border: 1px solid #0f0;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.bar::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 100%;
+  background: #0f0;
+  animation: fill 2s infinite alternate;
+}
+.bar.bar2::after { animation-delay: 0.3s; }
+.bar.bar3::after { animation-delay: 0.6s; }
+@keyframes fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+.buttons button {
+  padding: 10px 15px;
+  border: 2px solid #0f0;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.5);
+  color: #0f0;
+  cursor: pointer;
+  text-shadow: 0 0 6px #0f0;
+  transition: all 0.3s;
+}
+.buttons button:hover {
+  box-shadow: 0 0 20px #0f0;
+  transform: scale(1.05);
+}
+
+/* ===============================
+   Attack Mode (red) toggle
+   =============================== */
+#toggle-mode:checked ~ main .panel,
+#toggle-mode:checked ~ main .buttons button,
+#toggle-mode:checked ~ main .radar {
+  border-color: #f00;
+  box-shadow: 0 0 20px #f00;
+}
+#toggle-mode:checked ~ main .bar::after {
+  background: #f00;
+}
+#toggle-mode:checked ~ header h1,
+#toggle-mode:checked ~ header label {
+  color: #f00;
+  text-shadow: 0 0 6px #f00;
+}
